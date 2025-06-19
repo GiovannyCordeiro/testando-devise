@@ -1,5 +1,6 @@
 class ArticlesController < ApplicationController
   before_action :authenticate_user!
+  before_action -> { @email = current_user.email }
   before_action :set_article, only: %i[ show edit update destroy ]
 
   # GET /articles or /articles.json
